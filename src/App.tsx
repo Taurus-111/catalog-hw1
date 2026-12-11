@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CharacterCard } from './components/CharacterCard';
+import { CharacterModal } from './components/CharacterModal';
 import { ErrorMessage } from './components/ErrorMessage';
 import { Header } from './components/Header';
 import { Loader } from './components/Loader';
@@ -12,6 +13,7 @@ export function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
   
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -94,11 +96,20 @@ export function App() {
         {!loading && !error && characters.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {characters.map((character) => (
-              <CharacterCard key={character.id} character={character} />
+              <CharacterCard
+                key={character.id}
+                character={character}
+                onClick={() => setSelectedCharacter(character)}
+              />
             ))}
           </div>
         )}
       </main>
+
+      <CharacterModal
+        character={selectedCharacter}
+        onClose={() => setSelectedCharacter(null)}
+      />
 
       <footer className="border-t border-slate-200 dark:border-slate-900 bg-white/80 dark:bg-slate-950/85 py-6 text-center text-xs text-slate-500 dark:text-slate-400 transition-colors duration-300">
         <p>Rick and Morty Catalog • Виконано з використанням Vite, React, TypeScript та Tailwind CSS</p>
@@ -108,6 +119,7 @@ export function App() {
 }
 
 export default App;
+
 
 
 

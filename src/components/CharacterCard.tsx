@@ -3,9 +3,10 @@ import { Character } from '../types/character';
 
 interface CharacterCardProps {
   character: Character;
+  onClick: () => void;
 }
 
-export const CharacterCard: React.FC<CharacterCardProps> = ({ character }) => {
+export const CharacterCard: React.FC<CharacterCardProps> = ({ character, onClick }) => {
   const getStatusColor = (status: Character['status']) => {
     switch (status) {
       case 'Alive':
@@ -18,7 +19,10 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({ character }) => {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-800/90 rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700/60 hover:border-emerald-500/50 transition-all duration-300 hover:scale-[1.02] flex flex-col group">
+    <div
+      onClick={onClick}
+      className="bg-white dark:bg-slate-800/90 rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700/60 hover:border-emerald-500/50 transition-all duration-300 hover:scale-[1.02] flex flex-col group cursor-pointer"
+    >
       <div className="relative aspect-square overflow-hidden bg-slate-100 dark:bg-slate-900">
         <img
           src={character.image}
@@ -59,4 +63,5 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({ character }) => {
     </div>
   );
 };
+
 
